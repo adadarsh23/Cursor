@@ -1,0 +1,72 @@
+body {
+  cursor: none; /* hide default */
+}
+
+/* wrapper */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: normal;
+}
+
+/* small dot */
+.cursor__dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* ring trail */
+.cursor__ring {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  transform: translate(-50%, -50%);
+  transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), border-color 0.16s;
+}
+
+/* hover */
+.cursor--hover .cursor__ring {
+  transform: translate(-50%, -50%) scale(1.6);
+  border-color: rgba(255, 180, 90, 0.95);
+}
+
+.cursor--hover .cursor__dot {
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+/* click pop */
+.cursor--click .cursor__ring {
+  animation: clickPop 0.42s forwards;
+}
+
+@keyframes clickPop {
+  0% {
+    transform: translate(-50%, -50%) scale(1.8);
+    opacity: 0.95;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.6);
+    opacity: 0;
+  }
+}
+
+/* disable on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}
